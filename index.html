@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Guest House 268</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b63">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GH 268">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#1b2b2a;--mu:#62736f;--bd:#d6dedb;--pri:#0f6b63;--vk:#e9f4ee;--vb:#b9d9c6;--in:#0f6b63;--dy:#fbe9c4;--db:#e3b94f;--ot:#dcdfe0;--ob:#a9b0b2;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#121917;--card:#1b2523;--tx:#e6efec;--mu:#97aaa5;--bd:#31413e;--pri:#4fb8ac;--vk:#1d3029;--vb:#2f5a46;--in:#2a8f84;--dy:#4a3d17;--db:#a8862c;--ot:#2a3130;--ob:#555f5e;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{font-size:19px;margin:0 auto 0 0}.mu{color:var(--mu);font-size:13px}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:22px;width:min(340px,100%)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;min-width:110px}.stat b{display:block;font-size:22px}.stat span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 20px 28px}
+.room{border:1.5px solid var(--bd);border-radius:8px;padding:10px 12px;min-height:92px;cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.room .n{font-weight:700;font-size:17px}.room .t{font-size:12px;opacity:.75}.room .g{margin-top:auto;font-size:13px;font-weight:600}
+.room.v{background:var(--vk);border-color:var(--vb)}.room.i{background:var(--in);border-color:var(--in);color:#fff}.room.d{background:var(--dy);border-color:var(--db)}.room.o{background:var(--ot);border-color:var(--ob);color:var(--mu)}.room.r{background:#e1eafa;border-color:#8fabdc;color:#1b2b2a}@media (prefers-color-scheme:dark){.room.r{background:#1f2c46;border-color:#4a6aa3;color:#e6efec}}
+button.b{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;padding:7px 14px;cursor:pointer}button.p{background:var(--pri);border-color:var(--pri);color:#fff}button.x{color:var(--bad)}button:disabled{opacity:.5;cursor:not-allowed}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:3px;margin-top:10px}
+input,select{font:inherit;padding:8px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);width:100%}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:8px 0}.row>*{flex:0 1 auto}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.acts.l{justify-content:flex-start;margin:10px 0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}#msg{padding:0 20px;color:var(--bad);font-size:14px;min-height:0}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:5}#ov.on{display:flex}
+.md{background:var(--card);border-radius:10px;width:min(560px,100%);padding:20px;margin:auto}.md h2{margin:0 0 12px;font-size:18px}.md h3{margin:14px 0 4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mu);font-weight:600}td.r,th.r{text-align:right}
+.room.co{box-shadow:0 0 0 3px #e08a00}.room.od{box-shadow:0 0 0 3px #d93025}.flag{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:4px;background:#ffb300;color:#1b1b1b;font-size:11px;font-weight:700;align-self:flex-start}.flag.od{background:#ff5252;color:#fff}#prn{display:none}.l2{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.rc{width:58mm;margin:0 auto;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace}.rc hr{border:0;border-top:1px dashed currentColor}.ct{text-align:center}.inv{max-width:640px;margin:0 auto}
+@media print{body.pinv #app{display:none!important}body.pinv #prn{display:block!important}}
+@media print{header,#msg,#ov,.acts,.row,button{display:none!important}body{background:#fff;color:#000}}
+@media (min-width:1000px){#ov{inset:60px 0 0 auto;width:480px;background:var(--card);padding:0;border-left:1px solid var(--bd);box-shadow:-8px 0 24px rgba(0,0,0,.12)}.md{width:100%;min-height:100%;border-radius:0;margin:0}body.panel #main{margin-right:480px}}
+</style>
+</head>
+<body>
+<div id="login" class="center" style="display:none"><div class="card"><h2 style="margin:0 0 4px">Guest House</h2><p class="mu" style="margin:0">Masuk dengan nama dan PIN</p>
+<label>Nama<input id="lu" list="lnames" autocomplete="username" placeholder="Ketik nama, contoh: Pemilik"></label><datalist id="lnames"></datalist><label>PIN<input id="lp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key=='Enter')doLogin()"></label>
+<div class="err" id="le"></div><div class="acts"><button class="b p" id="lb" onclick="doLogin()">Masuk</button></div></div></div>
+<div id="app" style="display:none">
+<header><h1 id="ttl">Guest House</h1><button class="b" id="brf" onclick="openRf()">Refund menunggu (0)</button><span class="mu" id="who"></span><button class="b" onclick="go('rooms')">Kamar</button><button class="b" id="bset" onclick="go('set')">Pengaturan</button><button class="b" onclick="openView('money')">Uang</button><button class="b" id="brp" onclick="openView('rep')">Laporan</button><button class="b" onclick="load().then(draw)">Muat ulang</button><button class="b" onclick="logout()">Keluar</button></header>
+<div id="msg"></div><div id="main"></div></div>
+<div id="ov"><div class="md" id="md"></div></div><div id="prn"></div><style id="pgst"></style>
+<script src="supabase.js"></script>
+<script>
+const SUPABASE_URL='https://lafdicceaqzrpfrvwuub.supabase.co';
+const SUPABASE_KEY='sb_publishable_WFSxPb2RN8vwISRXau5DVg_i9ONNNqn';
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id),V=id=>$(id)?$(id).value:'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp '+(Math.round(n)||0).toLocaleString('id-ID');
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const LB={v:'Kosong',r:'Dipesan',i:'Inhouse',d:'Perlu dibersihkan',o:'Rusak'};
+const pw=p=>'GH'+p+'!268';
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
+let me=null,rooms=[],status={},facs=[],view='rooms',setTab='room';
+const note=t=>{$('msg').textContent=t||''},fe=t=>{if($('err'))$('err').textContent=t};
+async function run(p){const {error}=await p;if(error){const t='Gagal: '+error.message;$('err')&&$('md').innerHTML?fe(t):note(t);return false}note('');return true}
+/* LOGIN */
+const lockMin=()=>{const t=+localStorage.getItem('gh_lock')||0;return t>Date.now()?Math.ceil((t-Date.now())/6e4):0};
+function failed(){const n=(+localStorage.getItem('gh_fail')||0)+1;localStorage.setItem('gh_fail',n);if(n>=5){localStorage.setItem('gh_lock',Date.now()+5*6e4);localStorage.setItem('gh_fail',0)}}
+async function showLogin(msg){me=null;$('app').style.display='none';$('login').style.display='flex';$('lp').value='';$('le').textContent=msg||'';
+ const {data}=await db.rpc('login_names');
+ $('lnames').innerHTML=(data||[]).map(r=>`<option value="${esc(r.name)}">`).join('')}
+async function doLogin(){const m=lockMin();if(m)return $('le').textContent='Terlalu banyak percobaan salah. Coba lagi dalam '+m+' menit.';
+ const name=V('lu').trim(),pin=V('lp');if(!name||!/^\d{4}$/.test(pin))return $('le').textContent='Pilih nama dan isi PIN 4 angka.';
+ $('lb').disabled=true;const {data,error}=await db.auth.signInWithPassword({email:slug(name)+'@guesthouse.example.com',password:pw(pin)});$('lb').disabled=false;
+ if(error){failed();return $('le').textContent='Nama atau PIN salah.'}
+ localStorage.setItem('gh_fail',0);await enter(data.user.id)}
+async function enter(uid){const {data:p,error:pe}=await db.from('profiles').select('name,role,active').eq('id',uid).maybeSingle();
+ if(pe||!p||!p.active){await db.auth.signOut();return showLogin(pe?'Login berhasil, tapi data profil tidak bisa dibaca: '+pe.message:'Akun tidak aktif atau belum terdaftar.')}
+ me=p;me.id=uid;$('login').style.display='none';$('app').style.display='block';await load();draw()}
+async function logout(){await db.auth.signOut();closeP();showLogin()}
+/* DATA */
+async function load(){const [r,s,f,ci,sy,rv,rfd,se,pr]=await Promise.all([db.from('rooms').select('*').eq('active',true),db.from('room_status').select('*'),db.from('facilities').select('name').order('name'),db.from('charge_items').select('*').eq('active',true).order('id'),db.from('stays').select('*,stay_payments(*),stay_charges(*)').eq('status','inhouse'),db.from('reservations').select('*').eq('status','aktif'),db.from('refunds').select('*').eq('done',false),db.from('settings').select('*'),db.from('profiles').select('id,name')]);
+ const er=r.error||s.error||f.error||ci.error||sy.error||rv.error||rfd.error||se.error;if(er)return note('Gagal memuat data: '+er.message);note('');chItems=ci.data||[];resv=rv.data||[];refs=rfd.data||[];refPct=+((se.data||[]).find(x=>x.key=='refund_pct')||{value:75}).value||75;NM=Object.fromEntries((pr.data||[]).map(x=>[x.id,x.name]));cancelWin=+((se.data||[]).find(x=>x.key=='cancel_window_minutes')||{value:30}).value||30;{const bz=(se.data||[]).find(x=>x.key=='business');if(bz&&bz.value)biz=bz.value;const ec=(se.data||[]).find(x=>x.key=='expense_categories');expCats=ec&&Array.isArray(ec.value)&&ec.value.length?ec.value:DEFCAT}stays=Object.fromEntries((sy.data||[]).map(x=>[x.room_no,x]));
+ rooms=(r.data||[]).sort((a,b)=>a.room_no.localeCompare(b.room_no,'id',{numeric:true}));status=Object.fromEntries((s.data||[]).map(x=>[x.room_no,x]));facs=(f.data||[]).map(x=>x.name)}
+const st=no=>(status[no]||{}).status||'v';
+const go=v=>{view=v;draw()};
+function draw(){$('brf').textContent='Refund menunggu ('+refs.length+')';$('who').textContent=me.name+' ('+(me.role=='PJ'?'Penanggung jawab':'Staf')+')';$('bset').style.display=me.role=='PJ'?'':'none';$('brp').style.display=me.role=='PJ'?'':'none';closeP();if(view=='set'&&me.role=='PJ')drawSet();else if(view=='money')drawMoney();else if(view=='rep'&&me.role=='PJ')drawRep();else drawRooms()}
+const openP=h=>{$('md').innerHTML=h;$('ov').classList.add('on');document.body.classList.add('panel')},closeP=()=>{$('ov').classList.remove('on');document.body.classList.remove('panel')};
+const B=(t,f,c='')=>`<button class="b ${c}" onclick="${f}">${t}</button>`,A=(...b)=>`<div class="acts">${b.join('')}</div>`,E='<div class="err" id="err"></div>';
+const F=(l,id,v='',t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${esc(v)}" ${x}></label>`;
+/* KAMAR */
+function drawRooms(){const c={v:0,r:0,i:0,d:0,o:0};rooms.forEach(r=>c[kd(r.room_no)]++);
+ $('main').innerHTML=`<div class="stats">${Object.keys(LB).map(k=>`<div class="stat"><b>${c[k]}</b><span>${LB[k]}</span></div>`).join('')}${coStat()}</div>`+
+ (rooms.length?`<div class="grid">${rooms.map(r=>`<button class="room ${kd(r.room_no)} ${cof(r.room_no).c}" onclick="openRoom('${r.room_no}')"><span class="n">${esc(r.room_no)}</span><span class="t">${esc(r.type)}</span><span class="g">${LB[kd(r.room_no)]}</span>${upl(r.room_no)}${cof(r.room_no).h}</button>`).join('')}</div>`:
+ `<p style="padding:0 20px" class="mu">Belum ada kamar. ${me.role=='PJ'?'Buka Pengaturan untuk menambah kamar.':'Minta penanggung jawab menambah kamar.'}</p>`)}
+function openRoom(no){const r=rooms.find(x=>x.room_no==no),s=status[no]||{status:'v'},k=s.status;if(k=='i')return openDet(no);
+ const act=k=='d'?B('Sudah dibersihkan',`setSt('${no}','v')`,'p'):k=='o'?B('Kamar sudah bisa dipakai',`setSt('${no}','v')`,'p'):k=='v'?B('Tandai rusak',`rusakForm('${no}')`)+B('Reservasi',`openRsv('${no}')`)+B('Check In',`openIn('${no}')`,'p'):'';
+ openP(`<h2>${esc(no)} (${LB[kd(no)]})</h2><div class="acts l">${me.role=='PJ'&&k=='v'?B('Edit Room',`roomForm('${no}')`)+B('Delete Room',`delAsk('${no}')`,'x'):''}${act}</div>
+ ${k=='v'?'':''}
+ ${rsvManage(no,1)}<h3>Room Information</h3><div class="sum"><div><span>Tipe</span><span>${esc(r.type)}</span></div><div><span>Lantai</span><span>${r.floor}</span></div><div><span>Harga</span><span>${rp(r.price)} / malam</span></div><div><span>Fasilitas</span><span>${esc((r.facilities||[]).join(', ')||'-')}</span></div>${k=='o'?`<div><span>Rusak karena</span><span>${esc(s.broken_reason||'-')}</span></div><div><span>Rusak sejak</span><span>${s.broken_since||'-'}</span></div>`:''}</div>${A(B('Tutup','closeP()'))}`)}
+async function setSt(no,s){if(await run(db.from('room_status').upsert({room_no:no,status:s,broken_reason:null,broken_since:null}))){await load();draw()}}
+function rusakForm(no){openP(`<h2>Tandai kamar ${esc(no)} rusak</h2>${F('Keterangan kerusakan','why')}${F('Rusak sejak','since',today(),'date')}${E}${A(B('Batal',`openRoom('${no}')`),B('Simpan',`saveRusak('${no}')`,'p'))}`)}
+async function saveRusak(no){if(!V('why').trim())return fe('Isi keterangan kerusakan.');if(await run(db.from('room_status').upsert({room_no:no,status:'o',broken_reason:V('why').trim(),broken_since:V('since')}))){await load();draw()}}
+/* PENGATURAN */
+function drawSet(){const T=[['room','Kamar'],['fas','Fasilitas'],['bil','Item biaya'],['usr','Akun staf'],['rfd','Refund dan batas waktu'],['kat','Kategori pengeluaran'],['biz','Data usaha']];
+ let h=`<div class="acts l" style="padding:0 20px">${T.map(t=>B(t[1],`setTab='${t[0]}';draw()`,t[0]==setTab?'p':'')).join('')}</div><div style="padding:0 20px 28px;overflow-x:auto">`;
+ if(setTab=='room')h+=`<div class="row">${B('+ Tambah kamar','roomForm()','p')}<span class="mu">Total ${rooms.length} kamar</span></div><table><thead><tr><th>Kamar</th><th>Tipe</th><th>Lantai</th><th class="r">Harga</th><th>Fasilitas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${rooms.map(r=>`<tr><td>${esc(r.room_no)}</td><td>${esc(r.type)}</td><td>${r.floor}</td><td class="r">${rp(r.price)}</td><td>${esc((r.facilities||[]).join(', '))}</td><td>${LB[st(r.room_no)]}</td><td>${B('Edit',`roomForm('${r.room_no}')`)} ${B('Hapus',`delAsk('${r.room_no}')`,'x')}</td></tr>`).join('')}</tbody></table>`;
+ else if(setTab!='fas')return setExtra(h);
+ else h+=`<div class="row"><label style="margin:0">Fasilitas baru<input id="nf"></label>${B('+ Tambah','addFas()','p')}</div><table><thead><tr><th>Fasilitas</th><th>Dipakai di</th><th>Aksi</th></tr></thead><tbody>${facs.map((f,i)=>`<tr><td>${esc(f)}</td><td>${rooms.filter(r=>(r.facilities||[]).includes(f)).length} kamar</td><td>${B('Hapus',`delFas(${i})`,'x')}</td></tr>`).join('')}</tbody></table>`;
+ $('main').innerHTML=h+'</div>'}
+function roomForm(no){const r=no?rooms.find(x=>x.room_no==no):{type:'Double Bed',floor:1,price:175000,facilities:[]};
+ openP(`<h2>${no?'Edit kamar '+esc(no):'Tambah kamar'}</h2>${no?'':F('Nomor kamar','rn')}${F('Tipe','rt',r.type)}${F('Lantai','rl',r.floor,'number')}${F('Harga per malam','rp',r.price,'number')}<h3>Fasilitas</h3>${facs.map((f,i)=>`<label style="flex-direction:row;align-items:center;gap:6px;margin:4px 0"><input type="checkbox" id="f${i}" style="width:auto" ${(r.facilities||[]).includes(f)?'checked':''}>${esc(f)}</label>`).join('')||'<p class="mu">Belum ada fasilitas. Tambahkan di tab Fasilitas.</p>'}${E}${A(B('Batal','closeP()'),B('Simpan',`saveRoom(${no?`'${no}'`:'null'})`,'p'))}`)}
+async function saveRoom(old){const no=old||V('rn').trim().toUpperCase(),type=V('rt').trim(),floor=parseInt(V('rl'))||1,price=parseFloat(V('rp'))||0,fas=facs.filter((f,i)=>$('f'+i)&&$('f'+i).checked);
+ if(!/^[A-Za-z0-9 -]{1,12}$/.test(no))return fe('Nomor kamar: huruf, angka, spasi, atau tanda minus (maksimal 12 karakter).');
+ if(!type)return fe('Isi tipe kamar.');if(price<=0)return fe('Isi harga per malam.');if(!old&&rooms.some(r=>r.room_no.toUpperCase()==no))return fe('Nomor kamar sudah ada.');
+ if(await run(db.from('rooms').upsert({room_no:no,type,floor,price,facilities:fas,active:true}))){if(!old)await run(db.from('room_status').upsert({room_no:no},{onConflict:'room_no',ignoreDuplicates:true}));await load();draw()}}
+function delAsk(no){if(st(no)!='v')return note('Kamar '+no+' tidak bisa dihapus karena sedang terisi, rusak, atau perlu dibersihkan.');openP(`<h2>Hapus kamar ${esc(no)}?</h2><p>Kamar akan dihapus dari daftar. Riwayat transaksi lama tetap tersimpan.</p>${E}${A(B('Batal','closeP()'),B('Ya, hapus',`delRoom('${no}')`,'x'))}`)}
+async function delRoom(no){if(await run(db.from('rooms').update({active:false}).eq('room_no',no))){await load();draw()}}
+async function addFas(){const n=V('nf').trim();if(!n)return note('Isi nama fasilitas.');if(facs.includes(n))return note('Fasilitas sudah ada.');if(await run(db.from('facilities').insert({name:n}))){await load();draw()}}
+async function delFas(i){const n=facs[i];for(const r of rooms.filter(r=>(r.facilities||[]).includes(n)))if(!await run(db.from('rooms').update({facilities:r.facilities.filter(f=>f!=n)}).eq('room_no',r.room_no)))return;if(await run(db.from('facilities').delete().eq('name',n))){await load();draw()}}
+/* TAHAP 2A: CHECK IN, DETAIL INHOUSE, BIAYA, CHECK OUT */
+let chItems=[],stays={},fg=null,ck='Additional';
+const PAYM=['Cash','Transfer','QRIS','Invoice','Traveloka','tiket.com','Agoda','Booking.com'],PER=[['Harian',1],['Mingguan',7],['Bulanan',30],['Tahunan',365],['Transit',0]],OTA=['Traveloka','tiket.com','Agoda','Booking.com'];
+const days=(a,b)=>Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)),addD=(s,n)=>{const x=new Date(s+'T00:00');x.setDate(x.getDate()+n);return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const S=(l,id,o,sel='',x='')=>`<label>${l}<select id="${id}" ${x}>${o.map(e=>`<option ${e==sel?'selected':''}>${e}</option>`).join('')}</select></label>`;
+const sum=a=>a.reduce((x,y)=>x+y,0),row=(l,v)=>`<div><span>${l}</span><span>${v}</span></div>`,N=id=>parseFloat(V(id))||0,srcOf=ps=>{const o=ps.find(p=>OTA.includes(p.method));return o?o.method:'Walk-in'};
+async function led(f,t,a,w,sid){if(a>0){const {error}=await db.from('ledger').insert({from_place:f,to_place:t,amount:a,description:w,stay_id:sid||null});if(error)note('Gagal mencatat uang: '+error.message)}}
+function openIn(no,rid){const r=rooms.find(x=>x.room_no==no),x=rid?resv.find(v=>v.id==rid):null;
+ openP(`<h2>Check in - Kamar ${esc(no)} (${esc(r.type)})</h2>${F('Nama','nama',x?x.guest_name:'')}${F('Nomor HP','hp',x?x.phone||'':'','text','oninput="findG()"')}<div id="hint" class="mu"></div>${F('Negara','neg','Indonesia')}
+ <div class="row">${S('Period','per',PER.map(p=>p[0]),'','onchange="perCh()"')}${F('Check in','cin',x&&x.check_in>today()?x.check_in:today(),'date','onchange="perCh()"')}${F('Check out','cout',x?x.check_out:addD(today(),1),'date','onchange="calc()"')}</div>
+ <div class="row">${F('Jumlah malam','mlm','','text','readonly')}${F('Harga per malam','harga',x?x.price:r.price,'number','oninput="calc()"')}${F('Diskon (%)','disc',0,'number','oninput="calc()"')}</div>
+ <div class="row">${F('Deposit','dep',0,'number')}${S('Metode deposit','depM',['Cash','Transfer','QRIS'])}</div>
+ <h3>Pembayaran</h3><div id="pays"></div>${B('+ Tambah pembayaran','addPay()')}
+ <div class="sum"><div style="font-weight:700"><span>Total</span><span id="tot"></span></div>${row('Dibayar','<span id="paid"></span>')}${row('Sisa','<span id="sisa"></span>')}</div>${E}${A(B('Batal',`openRoom('${no}')`),B('Simpan check in',`saveIn('${no}',${rid||0})`,'p'))}`);addPay(x&&x.paid?(x.source=='WhatsApp'?'Transfer':x.source):'',x&&x.paid?x.price*days(x.check_in,x.check_out):'');calc()}
+async function findG(){const p=V('hp').trim();fg=null;$('hint').innerHTML='';if(p.length<5)return;const {data}=await db.from('guests').select('*').eq('phone',p).maybeSingle();if(data){fg=data;$('hint').innerHTML=`Tamu ditemukan: ${esc(data.name)} ${B('Ya, pakai data ini','useG()','p')}`}}
+const useG=()=>{$('nama').value=fg.name;$('neg').value=fg.country;$('hint').innerHTML=''},perCh=()=>{$('cout').value=addD(V('cin'),PER.find(x=>x[0]==V('per'))[1]);calc()};
+function addPay(m='',a=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<select class="pm">${PAYM.map(e=>`<option ${e==m?'selected':''}>${e}</option>`).join('')}</select><input class="pa" type="number" placeholder="Jumlah" value="${a}" oninput="calc()">`;$('pays').appendChild(d)}
+const total=()=>Math.round(N('harga')*days(V('cin'),V('cout'))*(1-N('disc')/100)),pays=()=>[...document.querySelectorAll('#pays .row')].map(r=>({m:r.querySelector('.pm').value,a:parseFloat(r.querySelector('.pa').value)||0})).filter(p=>p.a>0);
+function calc(){$('mlm').value=days(V('cin'),V('cout'))+' malam';const t=total(),p=sum(pays().map(x=>x.a));$('tot').textContent=rp(t);$('paid').textContent=rp(p);$('sisa').textContent=rp(Math.max(0,t-p))}
+let warnNo=null;
+async function saveIn(no,rid){if(!V('nama').trim()||!V('hp').trim())return fe('Nama dan nomor HP wajib diisi.');if(V('cout')<V('cin'))return fe('Check out tidak boleh sebelum check in.');
+ const cb=rsOf(no).find(v=>v.id!=rid&&ovl(V('cin'),V('cout'),v.check_in,v.check_out));if(cb&&warnNo!=no){warnNo=no;return fe('Peringatan: bentrok dengan reservasi '+cb.guest_name+' ('+cb.check_in+'). Tekan Simpan lagi untuk tetap lanjut.')}warnNo=null;
+ const pl=pays(),dep=N('dep'),depM=V('depM');
+ const {data:sid,error}=await db.rpc('create_checkin',{p:{room_no:no,reservation_id:rid||null,guest_name:V('nama').trim(),phone:V('hp').trim(),country:V('neg').trim()||'Indonesia',check_in:V('cin'),check_out:V('cout'),period:V('per'),price:N('harga'),discount_pct:N('disc'),total:total(),deposit:dep,deposit_method:dep>0?depM:null,payments:pl.map(x=>({method:x.m,amount:x.a}))}});
+ if(error)return fe('Gagal menyimpan check in: '+error.message);
+ await load();draw();if(dep>0&&depM!='Cash')askMut(dep,no,sid)}
+function askMut(a,no,sid){openP(`<h2>Deposit ${rp(a)} (transfer/QRIS)</h2><p>Pastikan transaksi sudah terkirim, lalu pindahkan uang dari laci ke deposit?</p>${A(B('Nanti','closeP()'),B('Ya, pindahkan',`doMut(${a},'${no}',${sid||0})`,'p'))}`)}
+async function doMut(a,no,sid){await led('laci','dep',a,'Talangan deposit '+no,sid);closeP()}
+function openDet(no){const s=stays[no];if(!s)return note('Data check in tidak ditemukan.');const ps=s.stay_payments||[],chs=s.stay_charges||[],paid=sum(ps.map(p=>+p.amount)),sisa=Math.max(0,+s.total-paid);
+ openP(`<h2>${esc(no)} (Inhouse)</h2><div class="acts l">${B('Additional Charge',`openChg('${no}','Additional')`)}${B('Penalty Charge',`openChg('${no}','Penalty')`)}${B('Move Room',`openMv('${no}')`)}${B('Invoice',`showInv(stays['${no}'])`)}${canCx(s)?B('Edit Data',`openEditStay(${s.id})`)+B('Batalkan Check In',`openCancelStay(${s.id})`,'x'):''}${B('Check Out',`openOut('${no}')`,'p')}</div>
+ <h3>Guest Information</h3><div class="sum">${row('Nama',esc(s.guest_name))}${row('Nomor HP',esc(s.phone))}${row('Negara',esc(s.country))}</div>
+ <h3>Booking Information</h3><div class="sum">${row('Check in',s.check_in)}${row('Check out',s.check_out)}${row('Lama',days(s.check_in,s.check_out)+' malam')}${row('Period',esc(s.period))}${row('Sumber',srcOf(ps))}${row('Harga per malam',rp(s.price))}${row('Total sewa',rp(s.total))}${row('Dibayar',rp(paid))}${row('Sisa sewa',rp(sisa))}${row('Deposit',rp(s.deposit)+' ('+esc(s.deposit_method||'-')+')'+(+s.deposit_held?', ditahan '+rp(s.deposit_held):''))}</div>
+ <h3>Additional dan Penalty</h3><div class="sum">${chs.map(c=>row(c.kind+': '+esc(c.items.map(i=>i.n).join(', ')),rp(c.nominal)+' | dibayar '+rp(+c.paid+ +c.held)+(+c.waived?' | keringanan '+rp(c.waived):''))).join('')||row('-','')}</div>${rsvManage(no,0)}${A(B('Tutup','closeP()'))}`)}
+function openChg(no,k){ck=k;const s=stays[no],av=+s.deposit-+s.deposit_held,its=chItems.filter(x=>x.kind==k);
+ openP(`<h2>${k} Charge - Kamar ${esc(no)}</h2>${its.map((x,i)=>`<div class="row"><input type="checkbox" id="c${i}" style="width:auto" onchange="cc()"><span style="flex:1">${esc(x.name)}</span><input type="number" id="n${i}" value="${x.default_amount}" style="width:120px" oninput="cc()"></div>`).join('')}
+ <div class="row"><input type="checkbox" id="cx" style="width:auto" onchange="cc()"><input id="xn" placeholder="Lainnya (isi nama)" style="flex:1"><input type="number" id="nx" value="0" style="width:120px" oninput="cc()"></div>
+ <div class="sum"><div style="font-weight:700"><span>Total</span><span id="ct"></span></div></div><div class="row">${S('Metode bayar','cm',['Cash','Transfer','QRIS'])}${F('Dibayar tamu','cpay',0,'number','oninput="cc()"')}</div>
+ ${k=='Penalty'?`<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="chk" style="width:auto" onchange="cc()">Tahan deposit (izin tamu), tersedia ${rp(av)}</label>${F('Jumlah deposit ditahan','chd',0,'number','oninput="cc()"')}`:''}
+ <div class="sum">${row('Keringanan (dianggap lunas)','<b id="ck">'+rp(0)+'</b>')}</div>${F('Catatan keringanan','cnt')}${E}${A(B('Batal',`openDet('${no}')`),B('Simpan',`saveChg('${no}')`,'p'))}`);cc()}
+function chSel(){const o=[];chItems.filter(x=>x.kind==ck).forEach((x,i)=>{if($('c'+i).checked)o.push({n:x.name,a:N('n'+i)})});if($('cx').checked)o.push({n:V('xn').trim()||'Lainnya',a:N('nx')});return o}
+function cc(){const T=sum(chSel().map(i=>i.a)),h=$('chk')&&$('chk').checked?N('chd'):0;$('ct').textContent=rp(T);$('ck').textContent=rp(T-N('cpay')-h)}
+async function saveChg(no){const s=stays[no],it=chSel(),T=sum(it.map(i=>i.a)),h=$('chk')&&$('chk').checked?N('chd'):0,p=N('cpay'),w=T-p-h;
+ if(!T)return fe('Pilih item dan isi nominal.');if(w<0)return fe('Pembayaran melebihi nominal.');if(h>+s.deposit-+s.deposit_held)return fe('Deposit yang ditahan melebihi deposit tersedia.');if(w>0&&!V('cnt').trim())return fe('Isi catatan keringanan.');
+ if(!await run(db.from('stay_charges').insert({stay_id:s.id,kind:ck,items:it,nominal:T,paid:p,method:V('cm'),held:h,waived:w,note:V('cnt')||null})))return;
+ if(h>0&&!await run(db.from('stays').update({deposit_held:+s.deposit_held+h}).eq('id',s.id)))return;
+ if(V('cm')=='Cash')await led(null,'laci',p,ck+' '+no,s.id);await led('dep','laci',h,'Deposit ditahan '+no,s.id);await load();openDet(no)}
+function openOut(no){const s=stays[no],sisa=Math.max(0,+s.total-sum((s.stay_payments||[]).map(p=>+p.amount))),back=+s.deposit-+s.deposit_held;
+ openP(`<h2>Check out - Kamar ${esc(no)}</h2><div class="sum">${row('Tamu',esc(s.guest_name))}${row('Total sewa',rp(s.total))}${row('Sisa tagihan sewa',rp(sisa))}</div>${sisa>0?`<div class="row">${S('Metode','sm',['Cash','Transfer','QRIS'])}${F('Dibayar','sb',sisa,'number')}</div>`:''}
+ <div class="sum">${row('Deposit',rp(s.deposit))}${row('Ditahan',rp(s.deposit_held))}<div style="font-weight:700"><span>Deposit dikembalikan</span><span>${rp(back)}</span></div></div>
+ <p class="mu">Ada biaya terakhir (misalnya merokok)? Tambahkan lewat Penalty Charge dulu sebelum check out.</p>${E}${A(B('Kembali',`openDet('${no}')`),B('Check out',`doOut('${no}',${sisa})`,'p'))}`)}
+async function doOut(no,sisa){const s=stays[no],snap=JSON.parse(JSON.stringify(s)),sm=V('sm'),sb=N('sb');if(sisa>0&&N('sb')<sisa)return fe('Tagihan sewa belum lunas.');
+ if(sisa>0){if(!await run(db.from('stay_payments').insert({stay_id:s.id,method:V('sm'),amount:N('sb')})))return;if(V('sm')=='Cash')await led(null,'laci',N('sb'),'Sisa sewa '+no,s.id);snap.stay_payments.push({method:sm,amount:sb})}
+ await led('dep',null,+s.deposit-+s.deposit_held,'Deposit dikembalikan '+no,s.id);
+ if(!await run(db.from('stays').update({status:'selesai',checked_out_at:new Date().toISOString()}).eq('id',s.id)))return;
+ await db.from('room_status').upsert({room_no:no,status:'d'});await load();draw();showInv(snap)}
+/* TAHAP 2B: RESERVASI, REFUND, MOVE ROOM */
+let resv=[],refs=[],refPct=75;
+const ovl=(a,b,c,d)=>a<d&&c<b,rsOf=no=>resv.filter(x=>x.room_no==no),resNow=no=>rsOf(no).find(x=>x.check_in<=today()),kd=no=>st(no)=='v'&&resNow(no)?'r':st(no),SRC=['Traveloka','tiket.com','Agoda','Booking.com','WhatsApp'];
+const upl=no=>{if(st(no)!='v')return '';const l=rsOf(no).filter(x=>x.check_in>today()).sort((a,b)=>a.check_in.localeCompare(b.check_in));if(!l.length)return '';const u=l[0];return `<span class="t">${resNow(no)?'Berikutnya ':'Dipesan '}${u.check_in.slice(8)}/${u.check_in.slice(5,7)}${l.length>1?' (+'+(l.length-1)+')':''}</span>`};
+const rsvManage=(no,ci)=>{const l=rsOf(no).slice().sort((a,b)=>a.check_in.localeCompare(b.check_in));return l.length?`<h3>Reservasi (${l.length})</h3><div class="sum">${l.map(x=>`<div style="flex-wrap:wrap;align-items:center"><span>${esc(x.guest_name)} (${x.source})<br><span class="mu">${x.check_in} s/d ${x.check_out} &middot; ${x.paid?'Lunas':'Belum lunas'}</span></span><span>${ci?B('Check In',`openIn('${no}',${x.id})`,x.check_in<=today()?'p':'')+' ':''}${B('Edit',`openEditRsv(${x.id})`)} ${B('Batalkan',`openCancel(${x.id})`,'x')}</span></div>`).join('')}</div>`:''};
+function openRsv(no){const r=rooms.find(x=>x.room_no==no);
+ openP(`<h2>Reservasi - Kamar ${esc(no)}</h2>${F('Nama','rn')}${F('Nomor HP (opsional)','rh')}${F('Harga per malam','rg',r.price,'number')}${S('Tamu dari','rs',SRC)}
+ <div class="row">${F('Check in','rci',today(),'date')}${F('Check out','rco',addD(today(),1),'date')}</div>${S('Status bayar','rl',['Belum lunas','Lunas'])}<p class="mu">Reservasi dari OTA: jangan lupa tutup kamar ini di OTA.</p>${E}${A(B('Batal',`openRoom('${no}')`),B('OK',`saveRsv('${no}')`,'p'))}`)}
+async function saveRsv(no){const a=V('rci'),b=V('rco');if(!V('rn').trim())return fe('Nama wajib diisi.');if(b<=a)return fe('Check out harus setelah check in.');
+ const c=rsOf(no).find(x=>ovl(a,b,x.check_in,x.check_out));if(c)return fe('Bentrok dengan reservasi '+c.guest_name+' ('+c.check_in+' s/d '+c.check_out+').');
+ if(await run(db.from('reservations').insert({room_no:no,guest_name:V('rn').trim(),phone:V('rh').trim()||null,price:N('rg'),source:V('rs'),check_in:a,check_out:b,paid:V('rl')=='Lunas'}))){await load();draw();openRoom(no)}}
+function openRes(id){const x=resv.find(v=>v.id==id);openP(`<h2>${esc(x.room_no)} (Dipesan)</h2><div class="sum">${row('Nama',esc(x.guest_name))}${row('Nomor HP',esc(x.phone||'-'))}${row('Tamu dari',x.source)}${row('Check in',x.check_in)}${row('Check out',x.check_out)}${row('Harga',rp(x.price)+' / malam')}${row('Status bayar',x.paid?'Lunas':'Belum lunas')}</div>${A(B('Tutup','closeP()'),B('Batalkan reservasi',`openCancel(${id})`,'x'),B('Semua reservasi kamar',`openRoom('${x.room_no}')`),B('Edit',`openEditRsv(${id})`),B('Check In',`openIn('${x.room_no}',${id})`,'p'))}`)}
+function openCancel(id){const x=resv.find(v=>v.id==id),amt=+x.price*days(x.check_in,x.check_out),wa=x.source=='WhatsApp'&&x.paid;
+ openP(`<h2>Batalkan reservasi - ${esc(x.guest_name)}</h2>${S('Alasan batal','cr',['Refund by OTA','Tamu batal (refund WA)','Belum bayar / tidak jadi','Lainnya'],wa?'Tamu batal (refund WA)':'')}${F('Catatan','cn')}
+ ${wa?`<h3>Refund WhatsApp (dibayar ${rp(amt)})</h3>${F('Persen refund (%)','cp',refPct,'number',`oninput="rfc(${amt})" ${me.role=='PJ'?'':'disabled'}`)}${F('Alasan ubah persen','cpn')}<div class="sum">${row('Dikembalikan (2-3 hari)','<b id="rfa">'+rp(amt*refPct/100)+'</b>')}${row('Ditahan (pendapatan pembatalan)','<span id="rfh">'+rp(amt*(100-refPct)/100)+'</span>')}</div>`:''}${E}${A(B('Kembali',`openRes(${id})`),B('Batalkan reservasi',`doCancel(${id})`,'p'))}`)}
+function rfc(a){const p=N('cp');$('rfa').textContent=rp(a*p/100);$('rfh').textContent=rp(a*(100-p)/100)}
+async function doCancel(id){const x=resv.find(v=>v.id==id),amt=+x.price*days(x.check_in,x.check_out),wa=x.source=='WhatsApp'&&x.paid;
+ if(V('cr')=='Lainnya'&&!V('cn').trim())return fe('Isi catatan alasan batal.');let p=refPct;if(wa){p=N('cp');if(p!=refPct&&!V('cpn').trim())return fe('Isi alasan perubahan persen.')}
+ if(!await run(db.from('reservations').update({status:'batal',cancel_reason:V('cr')+(V('cn')?' - '+V('cn'):'')}).eq('id',id)))return;
+ if(wa)await run(db.from('refunds').insert({reservation_id:id,guest_name:x.guest_name,room_no:x.room_no,amount:amt*p/100,held:amt*(100-p)/100,pct:p,note:V('cpn')||null}));await load();draw();openRoom(x.room_no)}
+function openRf(){openP(`<h2>Refund menunggu</h2>${refs.map(x=>`<div class="row"><span style="flex:1">${esc(x.guest_name)} (kamar ${esc(x.room_no||'-')}) - ${rp(x.amount)} (${x.pct}%)</span>${B('Sudah dikembalikan',`rfDone(${x.id})`,'p')}</div>`).join('')||'<p class="mu">Tidak ada refund yang menunggu.</p>'}${A(B('Tutup','closeP()'))}`)}
+async function rfDone(id){if(await run(db.from('refunds').update({done:true,done_at:new Date().toISOString()}).eq('id',id))){await load();draw();openRf()}}
+function openMv(no){const o=rooms.filter(r=>r.room_no!=no&&st(r.room_no)=='v'&&!resNow(r.room_no)).map(r=>r.room_no+' | '+r.type);
+ openP(`<h2>Move Room - dari ${esc(no)}</h2>${S('Kamar tujuan (kosong dan bersih)','mt',o)}${F('Alasan pindah (wajib)','mw')}<p class="mu">Tarif tetap sama. Kamar lama otomatis berstatus Rusak.</p>${E}${A(B('Batal',`openDet('${no}')`),B('Pindahkan',`doMv('${no}')`,'p'))}`)}
+async function doMv(no){const to=V('mt').split(' | ')[0],w=V('mw').trim();if(!to)return fe('Tidak ada kamar tujuan.');if(!w)return fe('Isi alasan pindah.');const s=stays[no];
+ if(!await run(db.from('stays').update({room_no:to}).eq('id',s.id)))return;await run(db.from('room_moves').insert({stay_id:s.id,from_room:no,to_room:to,reason:w}));
+ await db.from('room_status').upsert({room_no:to,status:'i'});await db.from('room_status').upsert({room_no:no,status:'o',broken_reason:'Pindah tamu: '+w,broken_since:today()});await load();draw()}
+/* TAHAP 2C: UANG DAN LAPORAN */
+let mtab='cf',cft='laci',f1='',f2='',rtab='ci',rkm='Semua',rst='Semua',rjn='Semua',LG=[],SH=[],DH=[],NM={},RS=[],RV=[],RF=[],CH=[];
+const PL={laci:'Laci',dep:'Deposit',ber:'Berangkas'},IN=p=>p=='laci'||p=='ber',isPJ=()=>me.role=='PJ',places=()=>isPJ()?['laci','dep','ber']:['laci','dep'];
+const MP={'Laci → Deposit':['laci','dep'],'Deposit → Laci':['dep','laci'],'Laci → Berangkas':['laci','ber'],'Berangkas → Laci':['ber','laci']};
+const dt=x=>x.created_at.slice(0,10),tm=x=>x.created_at.slice(0,16).replace('T',' '),who=id=>esc(NM[id]||'-');
+const bal=(p,a='',b='9')=>LG.filter(x=>!x.voided&&dt(x)>=a&&dt(x)<=b).reduce((s,x)=>s+(x.to_place==p?+x.amount:0)-(x.from_place==p?+x.amount:0),0);
+const TB=(c,r)=>`<div style="overflow-x:auto"><table><thead><tr>${c.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${r.join('')||`<tr><td colspan="${c.length}" class="mu">Belum ada data.</td></tr>`}</tbody></table></div>`;
+const TR=(a,rg='')=>`<tr>${a.map((v,i)=>`<td class="${rg.includes(i)?'r':''}">${v}</td>`).join('')}</tr>`;
+const TABS=(T,cur,fn)=>`<div class="acts l" style="padding:0 20px">${T.map(t=>B(t[1],`${fn}('${t[0]}')`,t[0]==cur?'p':'')).join('')}</div>`;
+async function openView(v){view=v;note('');if(v=='money')await loadMoney();if(v=='rep')await loadRep();draw()}
+async function loadMoney(){const [l,p,s,d]=await Promise.all([db.from('ledger').select('*').order('created_at').limit(10000),db.from('profiles').select('id,name'),db.from('shift_handovers').select('*').order('created_at'),db.from('stays').select('*').eq('status','selesai').gt('deposit',0).order('checked_out_at',{ascending:false}).limit(10)]);
+ const er=l.error||p.error||s.error||d.error;if(er)return note('Gagal memuat data uang: '+er.message);LG=l.data||[];SH=s.data||[];DH=d.data||[];NM=Object.fromEntries((p.data||[]).map(x=>[x.id,x.name]))}
+const flt=()=>{f1=V('pf1');f2=V('pf2');view=='rep'?(rkm=V('rkm'),rst=V('rst'),rjn=V('rjn')||'Semua',rcx=V('rcx')||rcx,loadRep().then(drawRep)):drawMoney()};
+const dateBar=(extra='')=>`<div class="row">${F('Dari','pf1',f1,'date')}${F('Sampai','pf2',f2,'date')}${extra}${B('Filter','flt()')}${B('Excel','csv()')}${B('PDF','window.print()')}</div>`;
+function csv(){const t=[...document.querySelectorAll('#main table')];if(!t.length)return note('Tidak ada tabel untuk diunduh.');const q=s=>'"'+String(s).replace(/"/g,'""')+'"',o=['sep=;'];t.forEach(tb=>{tb.querySelectorAll('tr').forEach(r=>o.push([...r.children].map(c=>q(c.innerText.trim())).join(';')));o.push('')});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+o.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='laporan-'+today()+'.csv';a.click()}
+function drawMoney(){f1=f1||today().slice(0,8)+'01';f2=f2||today();if(mtab=='cw'&&!isPJ())mtab='cf';if(mtab=='ex'&&!isPJ())mtab='cf';
+ const T=[...(isPJ()?[['cw','Cash Flow']]:[]),['cf','Saldo'],['mu','Mutasi'],...(isPJ()?[['ex','Pengeluaran']]:[]),['sh','Serah terima'],['dp','Deposit']],inR=x=>dt(x)>=f1&&dt(x)<=f2,vis=x=>isPJ()||(x.from_place!='ber'&&x.to_place!='ber'),add={mu:['+ Mutasi','openMut()'],ex:['+ Pengeluaran','openExp()'],sh:['+ Serah terima','openSh()'],cf:isPJ()?['+ Saldo awal / koreksi','openSaldo()']:null}[mtab];
+ let h=TABS(T,mtab,'setM')+'<div style="padding:0 20px 28px">';
+ if(mtab!='dp')h+=`<div class="row">${F('Dari','pf1',f1,'date')}${F('Sampai','pf2',f2,'date')}${B('Filter','flt()')}${add?B(add[0],add[1],'p'):''}${mtab=='cf'||mtab=='cw'?B('Excel','csv()')+B('PDF','window.print()'):''}</div>`;
+ const L=LG.filter(x=>!x.voided);
+ if(mtab=='mu')h+=TB([['No'],['Waktu'],['Dari → Ke'],['Jumlah','r'],['Catatan'],['Staf'],['Aksi']],L.filter(x=>x.from_place&&x.to_place&&inR(x)&&vis(x)).map((x,n)=>TR([n+1,tm(x),PL[x.from_place]+' → '+PL[x.to_place],rp(x.amount),esc(x.description),who(x.created_by),isPJ()?lAct(x):''],'3')));
+ if(mtab=='ex')h+=TB([['No'],['Tanggal'],['Keterangan'],['Jumlah','r'],['Foto'],['Staf'],['Aksi']],LG.filter(x=>x.from_place=='ber'&&!x.to_place&&inR(x)).map((x,n)=>TR([n+1,dt(x),x.voided?'<s>'+esc(x.description)+'</s> (dibatalkan)':esc(x.description),rp(x.amount),x.photo_path?B('Lihat',`openFoto('${x.photo_path}')`):'-',who(x.created_by),x.voided?'':B('Batalkan',`askVoid(${x.id})`,'x')],'3')));
+ if(mtab=='cf'){const ps=places();if(!ps.includes(cft))cft='laci';h+=`<h3>Saldo saat ini</h3><div class="sum">${ps.map(p=>row(p=='dep'?'Deposit dipegang (bukan pendapatan)':PL[p],rp(bal(p)))).join('')}${isPJ()?`<div style="font-weight:700"><span>Total uang usaha (laci + berangkas)</span><span>${rp(bal('laci')+bal('ber'))}</span></div>`:''}</div><h3>Riwayat per tempat</h3><div class="acts l">${ps.map(p=>B(PL[p],`cft='${p}';drawMoney()`,p==cft?'p':'')).join('')}</div>`;
+  let s=bal(cft,'',addD(f1,-1));const rows=[TR(['','','Saldo awal','','',rp(s)],'345')];L.filter(x=>(x.from_place==cft||x.to_place==cft)&&inR(x)).forEach((x,n)=>{const m=x.to_place==cft?+x.amount:0,k=x.from_place==cft?+x.amount:0;s+=m-k;rows.push(TR([n+1,dt(x),esc(x.description)+' <span class="mu">('+who(x.created_by)+')</span>',m?rp(m):'-',k?rp(k):'-',rp(s)],'345'))});h+=TB([['No'],['Tanggal'],['Keterangan'],['Masuk','r'],['Keluar','r'],['Saldo','r']],rows)}
+ if(mtab=='cw'){const ex=L.filter(x=>IN(x.from_place)!=IN(x.to_place));let s=ex.filter(x=>dt(x)<f1).reduce((a,x)=>a+(IN(x.to_place)?+x.amount:0)-(IN(x.from_place)?+x.amount:0),0);const rows=[TR(['','','Saldo awal','','',rp(s),''],'345')];
+  ex.filter(inR).forEach((x,n)=>{const m=IN(x.to_place)?+x.amount:0,k=IN(x.from_place)?+x.amount:0;s+=m-k;rows.push(TR([n+1,dt(x),esc(x.description)+' <span class="mu">('+who(x.created_by)+')</span>',m?rp(m):'-',k?rp(k):'-',rp(s),lAct(x)],'345'))});
+  h+='<p class="mu">Uang cash usaha yang berjalan (laci + berangkas). Deposit dan mutasi laci ↔ berangkas tidak dihitung. Baris terakhir adalah sisa uang usaha; cocokkan dengan menu Saldo.</p>'+TB([['No'],['Tanggal'],['Keterangan'],['Masuk','r'],['Keluar','r'],['Saldo','r'],['Aksi']],rows)}
+ if(mtab=='sh')h+=TB([['No'],['Waktu'],['Dari → Ke'],['Laci sistem','r'],['Laci fisik','r'],['Selisih','r'],['Deposit sistem','r'],['Deposit fisik','r'],['Selisih','r'],['Catatan']],SH.filter(inR).map((x,n)=>TR([n+1,tm(x),who(x.from_user)+' → '+who(x.to_user),rp(x.laci_system),rp(x.laci_physical),rp(x.laci_physical-x.laci_system),rp(x.dep_system),rp(x.dep_physical),rp(x.dep_physical-x.dep_system),esc(x.note||'-')],'345678')));
+ if(mtab=='dp'){const I=Object.values(stays).filter(s=>+s.deposit>0);h+=`<h3>Sedang dipegang: ${rp(sum(I.map(s=>+s.deposit-+s.deposit_held)))}</h3>`+TB([['Kamar'],['Tamu'],['Jumlah','r'],['Metode'],['Check in']],I.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),esc(s.deposit_method||'-'),s.check_in],'2')))+'<h3>Riwayat terakhir</h3>'+TB([['Kamar'],['Tamu'],['Dikembalikan','r'],['Ditahan','r']],DH.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),rp(s.deposit_held)],'23')))}
+ $('main').innerHTML=h+'</div>'}
+const setM=t=>{mtab=t;drawMoney()},mfin=async()=>{await loadMoney();closeP();drawMoney()};
+function openMut(){openP(`<h2>Mutasi uang</h2>${S('Arah','ma',Object.keys(MP).filter(k=>isPJ()||!k.includes('Berangkas')))}${F('Jumlah','mj','','number')}${F('Catatan','mc')}${E}${A(B('Batal','closeP()'),B('Simpan','doMutasi()','p'))}`)}
+async function doMutasi(){const [f,t]=MP[V('ma')],a=N('mj');if(a<=0)return fe('Isi jumlah.');if(a>bal(f))return fe('Saldo '+PL[f]+' kurang ('+rp(bal(f))+').');if(await run(db.from('ledger').insert({from_place:f,to_place:t,amount:a,description:V('mc')||'Mutasi'})))mfin()}
+function openExp(){openP(`<h2>Pengeluaran (dari berangkas)</h2>${S('Kategori','xk',expCats)}${F('Jumlah','xa','','number')}${F('Keterangan','xn')}<label>Foto bukti<input id="xf" type="file" accept="image/*"></label>${E}${A(B('Batal','closeP()'),B('Simpan','doExp()','p'))}`)}
+async function doExp(){const a=N('xa'),f=$('xf').files[0];if(a<=0)return fe('Isi jumlah.');if(!f)return fe('Foto bukti wajib.');if(a>bal('ber'))return fe('Saldo berangkas kurang, lakukan mutasi dari laci dulu.');
+ const path=Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),u=await db.storage.from('bukti').upload(path,f);if(u.error)return fe('Gagal mengunggah foto: '+u.error.message);
+ if(await run(db.from('ledger').insert({from_place:'ber',to_place:null,amount:a,description:V('xk')+(V('xn')?': '+V('xn'):''),photo_path:path})))mfin()}
+async function openFoto(path){const w=window.open('','_blank'),{data,error}=await db.storage.from('bukti').createSignedUrl(path,300);if(error||!data){w&&w.close();return note('Gagal membuka foto: '+(error?error.message:''))}w?w.location=data.signedUrl:note('Izinkan pop-up untuk melihat foto.')}
+async function voidL(id){if(await run(db.from('ledger').update({voided:true}).eq('id',id)))mfin()}
+function openSh(){const o=Object.entries(NM).filter(([i,n])=>n!=me.name).map(([i,n])=>n);openP(`<h2>Serah terima shift</h2><div class="sum">${row('Laci menurut sistem',rp(bal('laci')))}${row('Deposit menurut sistem',rp(bal('dep')))}</div>${F('Laci hitungan fisik','sl','','number','oninput="shc()"')}${F('Deposit hitungan fisik','sd','','number','oninput="shc()"')}<div class="sum">${row('Selisih laci','<b id="dl">-</b>')}${row('Selisih deposit','<b id="dd">-</b>')}</div>${S('Diserahkan ke','sto',o)}${F('Catatan','sn')}${E}${A(B('Batal','closeP()'),B('Simpan','doSh()','p'))}`)}
+const shc=()=>{$('dl').textContent=rp(N('sl')-bal('laci'));$('dd').textContent=rp(N('sd')-bal('dep'))};
+async function doSh(){if(V('sl')===''||V('sd')==='')return fe('Isi hitungan fisik laci dan deposit.');const to=Object.entries(NM).find(([i,n])=>n==V('sto'));
+ if(await run(db.from('shift_handovers').insert({to_user:to?to[0]:null,laci_system:bal('laci'),laci_physical:N('sl'),dep_system:bal('dep'),dep_physical:N('sd'),note:V('sn')||null})))mfin()}
+/* LAPORAN */
+const nd=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/864e5)),spay=s=>s.stay_payments||[];
+async function loadRep(){f1=f1||today().slice(0,8)+'01';f2=f2||today();const [s,rs,rf,ch,p,au]=await Promise.all([db.from('stays').select('*,stay_payments(*),stay_charges(*),room_moves(*)').gte('check_in',f1).lte('check_in',f2).order('check_in'),db.from('reservations').select('*').gte('check_in',f1).lte('check_in',f2).order('check_in'),db.from('refunds').select('*'),db.from('stay_charges').select('*,stays(room_no,guest_name,status)').order('created_at').limit(5000),db.from('profiles').select('id,name'),db.from('audit_log').select('*').order('at',{ascending:false}).limit(200)]);
+ const er=s.error||rs.error||rf.error||ch.error||p.error||au.error;if(er)return note('Gagal memuat laporan: '+er.message);RS=s.data||[];RV=rs.data||[];RF=rf.data||[];CH=ch.data||[];AU=au.data||[];NM=Object.fromEntries((p.data||[]).map(x=>[x.id,x.name]))}
+function segs(s){const m=(s.room_moves||[]).slice().sort((a,b)=>a.moved_at.localeCompare(b.moved_at)),o=[];let c=s.check_in;m.forEach(x=>{o.push({room:x.from_room,n:nd(c,x.moved_at.slice(0,10))});c=x.moved_at.slice(0,10)});o.push({room:s.room_no,n:Math.max(1,nd(c,s.check_out))});return o}
+function drawRep(){const T=[['ci','Check In/Out'],['pd','Pendapatan'],['ok','Okupansi kamar'],['ap','Additional & Penalty'],['rs','Reservasi & Refund'],['au','Riwayat perubahan']];
+ const LF=RS.filter(s=>(rkm=='Semua'||segs(s).some(g=>g.room==rkm))&&(rst=='Semua'||NM[s.checked_in_by]==rst)),L=LF.filter(s=>s.status!='batal');
+ let h=TABS(T,rtab,'setR')+'<div style="padding:0 20px 28px">'+dateBar(`${S('Kamar','rkm',['Semua',...rooms.map(r=>r.room_no)],rkm)}${S('Staf','rst',['Semua',...Object.values(NM)],rst)}${rtab=='ap'?S('Jenis','rjn',['Semua','Additional','Penalty'],rjn):''}${rtab=='ci'?S('Dibatalkan','rcx',['Disembunyikan','Ditampilkan'],rcx):''}`);
+ if(rtab=='ci')h+=TB([['No'],['Kamar'],['Tamu'],['Check in'],['Check out'],['Malam','r'],['Tamu dari'],['Total','r'],['Dibayar','r'],['Status'],['Staf'],['Aksi']],(rcx=='Ditampilkan'?LF:L).map((s,n)=>{const bx=s.status=='batal';return TR([n+1,esc(s.room_no),bx?'<s>'+esc(s.guest_name)+'</s>':esc(s.guest_name),s.check_in,s.check_out,days(s.check_in,s.check_out),srcOf(spay(s)),rp(s.total),rp(sum(spay(s).map(p=>+p.amount))),bx?'Dibatalkan: '+esc(s.cancel_reason||''):s.status=='inhouse'?'Inhouse':'Selesai',who(s.checked_in_by),bx?'':B('Edit',`openEditStay(${s.id})`)+' '+B('Batalkan',`openCancelStay(${s.id})`,'x')],'578')}));
+ if(rtab=='pd'){const m={},ad=(k,a)=>{m[k]=(m[k]||0)+a};let ker=0;L.forEach(s=>{spay(s).forEach(p=>ad('Sewa - '+p.method,+p.amount));(s.stay_charges||[]).forEach(c=>{if(+c.paid)ad(c.kind+' - '+c.method,+c.paid);if(+c.held)ad(c.kind+' - Deposit ditahan',+c.held);ker+=+c.waived})});
+  const SR=['Walk-in',...OTA],g={};SR.forEach(k=>g[k]=[0,0]);L.forEach(s=>{const k=srcOf(spay(s));g[k][0]++;g[k][1]+=+s.total});const gt=SR.reduce((a,k)=>a+g[k][0],0),gs=SR.reduce((a,k)=>a+g[k][1],0),pc=(v,t)=>t?Math.round(v/t*100)+'%':'0%',tot=sum(Object.values(m));
+  h+='<h3>Pendapatan per metode</h3>'+TB([['Jenis'],['Jumlah','r']],[...Object.keys(m).map(k=>TR([esc(k),rp(m[k])],'1')),TR(['<b>Total</b>','<b>'+rp(tot)+'</b>'],'1'),TR(['Subtotal sewa via OTA',rp(OTA.reduce((a,o)=>a+(m['Sewa - '+o]||0),0))],'1'),TR(['Keringanan (diikhlaskan)',rp(ker)],'1'),TR(['Pendapatan pembatalan (semua periode)',rp(sum(RF.map(x=>+x.held)))],'1')])+'<h3>Per sumber tamu</h3>'+TB([['Sumber'],['Jumlah tamu','r'],['% tamu','r'],['Total sewa','r'],['% sewa','r']],[...SR.map(k=>TR([k,g[k][0],pc(g[k][0],gt),rp(g[k][1]),pc(g[k][1],gs)],'1234')),TR(['<b>Total</b>',gt,'100%',rp(gs),'100%'],'1234')])}
+ if(rtab=='ok'){const o={};L.forEach(s=>{const rate=+s.price*(1-(+s.discount_pct||0)/100);segs(s).forEach(g=>{if(rkm!='Semua'&&g.room!=rkm)return;o[g.room]=o[g.room]||[0,0,0];o[g.room][0]++;o[g.room][1]+=g.n;o[g.room][2]+=g.n*rate})});const ks=Object.keys(o).sort(),sm=i=>ks.reduce((a,k)=>a+o[k][i],0);
+  h+=TB([['Kamar'],['Tipe'],['Kali terisi','r'],['Malam','r'],['Total uang','r']],[...ks.map(k=>TR([esc(k),esc((rooms.find(r=>r.room_no==k)||{}).type||'-'),o[k][0],o[k][1],rp(o[k][2])],'234')),TR(['<b>Total</b>','',sm(0),sm(1),rp(sm(2))],'234')])}
+ if(rtab=='ap'){const C=CH.filter(c=>dt(c)>=f1&&dt(c)<=f2&&(c.stays||{}).status!='batal'&&(rjn=='Semua'||c.kind==rjn)&&(rkm=='Semua'||(c.stays||{}).room_no==rkm)&&(rst=='Semua'||NM[c.created_by]==rst)),agg=t=>{const x=C.filter(c=>c.kind==t);return [t,x.length,rp(sum(x.map(c=>+c.nominal))),rp(sum(x.map(c=>+c.paid+ +c.held))),rp(sum(x.map(c=>+c.waived)))]};
+  const ib={};C.forEach(c=>c.items.forEach(i=>{const k=c.kind+' - '+i.n;ib[k]=ib[k]||[0,0];ib[k][0]++;ib[k][1]+=+i.a}));const mo={};CH.filter(c=>(c.stays||{}).status!='batal').forEach(c=>{const k=c.created_at.slice(0,7);mo[k]=mo[k]||{Additional:0,Penalty:0};mo[k][c.kind]+=+c.paid+ +c.held});
+  h+='<h3>Ringkasan (periode yang dipilih)</h3>'+TB([['Jenis'],['Transaksi','r'],['Nominal','r'],['Uang diterima','r'],['Keringanan','r']],[agg('Additional'),agg('Penalty')].map(a=>TR(a,'1234')))+'<h3>Per item</h3>'+TB([['Item'],['Kali','r'],['Nominal','r']],Object.keys(ib).sort().map(k=>TR([esc(k),ib[k][0],rp(ib[k][1])],'12')))+'<h3>Rekap per bulan (uang diterima)</h3>'+TB([['Bulan'],['Additional','r'],['Penalty','r'],['Total','r']],Object.keys(mo).sort().map(k=>TR([k,rp(mo[k].Additional),rp(mo[k].Penalty),rp(mo[k].Additional+mo[k].Penalty)],'123')))+'<h3>Rincian</h3>'+TB([['No'],['Tanggal'],['Kamar'],['Tamu'],['Jenis'],['Item'],['Nominal','r'],['Dibayar','r'],['Keringanan','r'],['Deposit ditahan','r'],['Staf']],C.map((c,n)=>TR([n+1,dt(c),esc((c.stays||{}).room_no||'-'),esc((c.stays||{}).guest_name||'-'),c.kind,esc(c.items.map(i=>i.n).join(', ')),rp(c.nominal),rp(+c.paid+ +c.held),rp(c.waived),rp(c.held),who(c.created_by)],'6789')))}
+ if(rtab=='rs'){const SS={aktif:'Aktif',checkin:'Sudah check in'};h+=TB([['No'],['Nama'],['Kamar'],['Sumber'],['Check in'],['Check out'],['Bayar'],['Status']],RV.filter(x=>rkm=='Semua'||x.room_no==rkm).map((x,n)=>TR([n+1,esc(x.guest_name),esc(x.room_no),x.source,x.check_in,x.check_out,x.paid?'Lunas':'Belum lunas',x.status=='batal'?'Batal: '+esc(x.cancel_reason||''):SS[x.status]])))+'<h3>Refund</h3>'+TB([['Nama'],['Kamar'],['Dikembalikan','r'],['Ditahan','r'],['%','r'],['Status']],RF.map(x=>TR([esc(x.guest_name),esc(x.room_no||'-'),rp(x.amount),rp(x.held),x.pct,x.done?'Sudah ('+(x.done_at||'').slice(0,10)+')':'Menunggu'],'234')))}
+ if(rtab=='au')h+=TB([['Waktu'],['Oleh'],['Aksi'],['Referensi'],['Alasan']],AU.map(x=>TR([tm({created_at:x.at}),who(x.by_user),ACT[x.action]||esc(x.action),esc(x.ref_table+' #'+x.ref_id),esc(x.reason||'-')])));
+ $('main').innerHTML=h+'</div>'}
+const setR=t=>{rtab=t;drawRep()};
+/* TAHAP 2D: PENGATURAN LANJUTAN */
+let PR=[];
+async function setExtra(h){$('main').innerHTML=h+'<p class="mu">Memuat...</p></div>';let b='';
+ if(setTab=='bil'){const {data,error}=await db.from('charge_items').select('*').order('id');if(error)return note('Gagal memuat: '+error.message);
+  b=['Additional','Penalty'].map(k=>`<h3>${k}</h3><div class="row">${F('Nama baru',k[0]+'bn')}${F('Nominal standar',k[0]+'bv','','number')}${B('+ Tambah',`addBil('${k}')`,'p')}</div>`+TB([['Item'],['Nominal standar','r'],['Status'],['Aksi']],(data||[]).filter(x=>x.kind==k).map(x=>TR([esc(x.name),`<input type="number" value="${x.default_amount}" style="width:130px;text-align:right" onchange="setBil(${x.id},this.value)">`,x.active?'Aktif':'Nonaktif',B(x.active?'Nonaktifkan':'Aktifkan',`togBil(${x.id},${!x.active})`,x.active?'x':'')],'1')))).join('')}
+ if(setTab=='usr'){const {data,error}=await db.from('profiles').select('*').order('name');if(error)return note('Gagal memuat: '+error.message);PR=data||[];
+  b=`<div class="row">${F('Nama','un')}${F('PIN (4 angka)','up','','password','maxlength="4" inputmode="numeric" autocomplete="new-password"')}<label>Peran<select id="ur"><option>Staf</option><option>Penanggung jawab</option></select></label>${B('+ Tambah akun','addU()','p')}</div>`+TB([['Nama'],['Peran'],['Status'],['Aksi']],PR.map(u=>TR([esc(u.name),u.role=='PJ'?'Penanggung jawab':'Staf',u.active?'Aktif':'Nonaktif',B('Reset PIN',`rstPin('${u.id}')`)+' '+B(u.active?'Nonaktifkan':'Aktifkan',`togU('${u.id}',${!u.active})`,u.active?'x':'')])))}
+ if(setTab=='rfd'||setTab=='biz'||setTab=='kat'){const {data,error}=await db.from('settings').select('*');if(error)return note('Gagal memuat: '+error.message);const g=k=>((data||[]).find(x=>x.key==k)||{}).value;
+  if(setTab=='kat')b=`<div class="row">${F('Kategori baru','kn')}${B('+ Tambah','addKat()','p')}</div>`+TB([['Kategori'],['Aksi']],expCats.map((k,i)=>TR([esc(k),B('Hapus',`delKat(${i})`,'x')])))+'<p class="mu">Menghapus kategori tidak mengubah catatan pengeluaran lama.</p>';
+  else if(setTab=='rfd')b=`<div style="max-width:420px">${F('Persen refund standar WhatsApp (%)','rpv',+g('refund_pct')||75,'number')}${F('Batas waktu staf membatalkan atau mengubah check in (menit)','cwm',+g('cancel_window_minutes')||30,'number')}<p class="mu">Penanggung jawab tetap bisa mengubah persen per kasus saat membatalkan reservasi, dengan alasan.</p>${A(B('Simpan','saveRfd()','p'))}</div>`;
+  else{const bz=g('business')||{};b=`<div style="max-width:520px">${F('Nama usaha','bn',bz.name||'')}${F('Alamat','ba',bz.address||'')}${A(B('Simpan','saveBiz()','p'))}</div>`}}
+ $('main').innerHTML=h+b+'</div>'}
+const setDone=async()=>{await load();drawSet()};
+async function addBil(k){const n=V(k[0]+'bn').trim();if(!n)return note('Isi nama item.');if(await run(db.from('charge_items').insert({kind:k,name:n,default_amount:N(k[0]+'bv')})))setDone()}
+async function setBil(id,v){if(await run(db.from('charge_items').update({default_amount:parseFloat(v)||0}).eq('id',id)))await load()}
+async function togBil(id,a){if(await run(db.from('charge_items').update({active:a}).eq('id',id)))setDone()}
+async function callStaff(b){const r=b.action=='create'?await db.rpc('create_staff',{p_name:b.name,p_pin:b.pin,p_role:b.role}):await db.rpc('reset_staff_pin',{p_user:b.user_id,p_pin:b.pin});return r.error?r.error.message:''}
+async function addU(){const name=V('un').trim(),pin=V('up'),role=V('ur')=='Staf'?'Staf':'PJ';if(!/^[A-Za-z0-9 ]{2,20}$/.test(name))return note('Nama 2 sampai 20 karakter: huruf, angka, atau spasi.');if(!/^\d{4}$/.test(pin))return note('PIN harus 4 angka.');
+ note('Membuat akun...');const e=await callStaff({action:'create',name,pin,role});if(e)return note('Gagal: '+e);note('');drawSet()}
+async function togU(id,a){const u=PR.find(x=>x.id==id);if(!a&&(id==me.id||(u.role=='PJ'&&PR.filter(x=>x.role=='PJ'&&x.active).length<2)))return note('Tidak bisa menonaktifkan akun sendiri atau penanggung jawab terakhir.');if(await run(db.from('profiles').update({active:a}).eq('id',id)))drawSet()}
+function rstPin(id){const u=PR.find(x=>x.id==id);openP(`<h2>Reset PIN - ${esc(u.name)}</h2>${F('PIN baru (4 angka)','np','','password','maxlength="4" inputmode="numeric" autocomplete="new-password"')}${E}${A(B('Batal','closeP()'),B('Simpan',`savePin('${id}')`,'p'))}`)}
+async function savePin(id){if(!/^\d{4}$/.test(V('np')))return fe('PIN harus 4 angka.');const e=await callStaff({action:'reset_pin',user_id:id,pin:V('np')});if(e)return fe('Gagal: '+e);closeP();note('PIN berhasil diatur ulang.')}
+async function saveRfd(){const v=Math.min(100,Math.max(0,parseFloat(V('rpv'))||0));const w=Math.min(1440,Math.max(1,parseInt(V('cwm'))||30));if(await run(db.from('settings').upsert([{key:'refund_pct',value:v},{key:'cancel_window_minutes',value:w}]))){await load();note('Pengaturan tersimpan.')}}
+async function saveBiz(){if(await run(db.from('settings').upsert({key:'business',value:{name:V('bn').trim()||'Guest House',address:V('ba').trim()}})))note('Data usaha tersimpan.')}
+/* TAHAP 2F: SALDO AWAL, INVOICE, STRUK */
+let biz={name:'Guest House',address:''},inv=null;
+function openSaldo(){openP(`<h2>Saldo awal / koreksi</h2>${S('Tempat','sp',['Laci','Deposit','Berangkas'])}${S('Jenis','sj',['Tambah saldo','Kurangi saldo'])}${F('Jumlah','sa','','number')}${F('Keterangan','sk','Saldo awal')}<p class="mu">Dipakai untuk memasukkan uang yang sudah ada saat mulai memakai aplikasi, atau mengoreksi selisih. Tercatat dengan nama Anda.</p>${E}${A(B('Batal','closeP()'),B('Simpan','doSaldo()','p'))}`)}
+async function doSaldo(){const p={Laci:'laci',Deposit:'dep',Berangkas:'ber'}[V('sp')],a=N('sa'),ad=V('sj')=='Tambah saldo';if(a<=0)return fe('Isi jumlah.');if(!ad&&a>bal(p))return fe('Saldo '+PL[p]+' kurang ('+rp(bal(p))+').');if(!V('sk').trim())return fe('Isi keterangan.');
+ if(await run(db.from('ledger').insert({from_place:ad?null:p,to_place:ad?p:null,amount:a,description:V('sk').trim()})))mfin()}
+function invData(s){const n=days(s.check_in,s.check_out),ps=s.stay_payments||[],ch=s.stay_charges||[],rent=+s.price*n,dsc=rent*(+s.discount_pct||0)/100,ad=[],pe=[];ch.forEach(c=>(c.kind=='Additional'?ad:pe).push(...c.items));
+ const grand=+s.total+sum(ad.map(i=>+i.a))+sum(pe.map(i=>+i.a)),paid=sum(ps.map(p=>+p.amount))+sum(ch.map(c=>+c.paid+ +c.held)),ker=sum(ch.map(c=>+c.waived));return{n,ps,ch,rent,dsc,ad,pe,grand,paid,ker,sisa:Math.max(0,grand-paid-ker)}}
+function invBody(s,mode){const d=invData(s),L=(a,b)=>`<div class="l2"><span>${a}</span><span>${b}</span></div>`,no='INV-'+String(s.id).padStart(5,'0');
+ const lines=[L(`Sewa ${d.n} malam x ${rp(s.price)}`,rp(d.rent)),...(d.dsc?[L(`Diskon ${s.discount_pct}%`,'-'+rp(d.dsc))]:[]),...d.ad.map(i=>L(esc(i.n),rp(i.a))),...d.pe.map(i=>L('Penalty: '+esc(i.n),rp(i.a)))].join('');
+ const pays=[...d.ps.map(p=>L('Bayar '+p.method,rp(p.amount))),...d.ch.filter(c=>+c.paid).map(c=>L('Bayar '+c.kind+' ('+c.method+')',rp(c.paid))),...d.ch.filter(c=>+c.held).map(c=>L('Deposit ditahan',rp(c.held))),...(d.ker?[L('Keringanan',rp(d.ker))]:[])].join('');
+ const info=L('Invoice',no)+L('Tanggal',today())+L('Tamu',esc(s.guest_name))+L('Kamar',esc(s.room_no))+L('Check in',s.check_in)+L('Check out',s.check_out)+L('Tamu dari',srcOf(d.ps)),head=`<p class="ct"><b>${esc(biz.name)}</b><br>${esc(biz.address||'')}</p>`,
+ tot=L('<b>Total</b>','<b>'+rp(d.grand)+'</b>')+pays+L('<b>Sisa tagihan</b>','<b>'+rp(d.sisa)+'</b>')+L('Check in oleh',who(s.checked_in_by));
+ return mode=='s'?`<div class="rc">${head}<hr>${info}<hr>${lines}<hr>${tot}<hr><p class="ct">Terima kasih</p></div>`:`<div class="inv">${head}${info}<h3>Rincian</h3>${lines}<div style="border-top:1px solid #999;margin-top:8px;padding-top:6px">${tot}</div></div>`}
+function showInv(s,mode){mode=mode||'a';inv=s;const hp=(s.phone||'').replace(/\D/g,'').replace(/^0/,'62'),d=invData(s),
+ wa='https://wa.me/'+hp+'?text='+encodeURIComponent(biz.name+'\nInvoice INV-'+String(s.id).padStart(5,'0')+'\nTamu: '+s.guest_name+'\nKamar '+s.room_no+', '+s.check_in+' s/d '+s.check_out+'\nTotal: '+rp(d.grand)+'\nSisa tagihan: '+rp(d.sisa));
+ $('prn').innerHTML=invBody(s,mode);
+ openP(`<div class="acts l">${B('Invoice A4',`showInv(inv,'a')`,mode=='a'?'p':'')}${B('Struk 58 mm',`showInv(inv,'s')`,mode=='s'?'p':'')}${B('Cetak',`printInv('${mode}')`,'p')}<a class="b" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="${wa}">WhatsApp</a>${B('Tutup','closeP()')}</div>${invBody(s,mode)}`)}
+function printInv(mode){$('pgst').textContent=mode=='s'?'@page{size:58mm auto;margin:2mm}':'@page{size:A4;margin:12mm}';document.body.classList.add('pinv');window.print();document.body.classList.remove('pinv')}
+/* TAHAP 2G: KATEGORI PENGELUARAN DAN TANDA CHECK OUT */
+const DEFCAT=['House Keeping','Beli ATK','Perbaikan','Setoran ke owner','Lainnya'];let expCats=DEFCAT;
+async function saveKat(l){if(await run(db.from('settings').upsert({key:'expense_categories',value:l}))){await load();drawSet()}}
+async function addKat(){const n=V('kn').trim();if(n.length<2||n.length>30)return note('Nama kategori 2 sampai 30 karakter.');if(expCats.some(k=>k.toLowerCase()==n.toLowerCase()))return note('Kategori sudah ada.');saveKat([...expCats,n])}
+async function delKat(i){if(expCats.length<=1)return note('Minimal harus ada satu kategori.');saveKat(expCats.filter((k,j)=>j!=i))}
+const cof=no=>{const s=stays[no];if(!s||st(no)!='i')return{c:'',h:''};const t=today();if(s.check_out<t)return{c:'od',h:'<span class="flag od">Lewat jadwal check out</span>'};if(s.check_out==t)return{c:'co',h:'<span class="flag">Check out hari ini</span>'};return{c:'',h:''}};
+const coStat=()=>{const a=Object.values(stays),n1=a.filter(s=>s.check_out==today()).length,n2=a.filter(s=>s.check_out<today()).length;return `<div class="stat"><b>${n1}</b><span>Check out hari ini</span></div>`+(n2?`<div class="stat"><b style="color:var(--bad)">${n2}</b><span>Lewat jadwal</span></div>`:'')};
+/* TAHAP 2G: BATALKAN DAN EDIT TRANSAKSI */
+let cancelWin=30,AU=[],rcx='Disembunyikan';
+const canCx=s=>isPJ()||(Date.now()-new Date(s.created_at).getTime()<=cancelWin*60000),findStay=id=>Object.values(stays).find(s=>s.id==id)||RS.find(s=>s.id==id);
+const ACT={batal_checkin:'Batalkan check in',ubah_checkin:'Ubah data check in',batal_uang:'Batalkan catatan uang',ubah_uang:'Ubah catatan uang'};
+const isAuto=x=>x.stay_id||/^(Sewa|Deposit|Additional|Penalty|Sisa sewa|Talangan)/.test(x.description||'');
+const lAct=x=>isAuto(x)?(x.stay_id?B('Buka transaksi',`openTx(${x.stay_id})`):'<span class="mu">otomatis</span>'):B('Edit',`openEditL(${x.id})`)+' '+B('Batalkan',`askVoid(${x.id})`,'x');
+function openTx(id){const e=Object.values(stays).find(s=>s.id==id);if(e){view='rooms';draw();openDet(e.room_no)}else{rtab='ci';openView('rep')}}
+async function afterStay(){await load();if(view=='rep'){await loadRep();drawRep()}else if(view=='money'){await loadMoney();drawMoney()}else draw()}
+function openEditStay(id){const s=findStay(id);openP(`<h2>Edit data - ${esc(s.room_no)} (${esc(s.guest_name)})</h2>${F('Nama','en',s.guest_name)}${F('Nomor HP','eh',s.phone)}${F('Negara','eg',s.country)}<div class="row">${F('Check in','ei',s.check_in,'date')}${F('Check out','eo',s.check_out,'date')}</div><div class="row">${F('Harga per malam','ep',s.price,'number')}${F('Diskon (%)','ed',s.discount_pct,'number')}</div><p class="mu">Total sewa dihitung ulang otomatis. Pembayaran yang sudah dicatat tidak berubah.</p>${F('Alasan perubahan (wajib)','er')}${E}${A(B('Batal','closeP()'),B('Simpan',`doEditStay(${id})`,'p'))}`)}
+async function doEditStay(id){if(!V('er').trim())return fe('Isi alasan perubahan.');const {error}=await db.rpc('update_stay',{p_stay:id,p:{guest_name:V('en'),phone:V('eh'),country:V('eg'),check_in:V('ei'),check_out:V('eo'),price:N('ep'),discount_pct:N('ed')},p_reason:V('er')});if(error)return fe(error.message);closeP();afterStay()}
+function openCancelStay(id){const s=findStay(id);openP(`<h2>Batalkan check in - ${esc(s.room_no)}</h2><p>Semua catatan uang dari check in ini ikut dibatalkan dan kamar kembali kosong${s.status=='selesai'?'. <b>Perhatian: tamu ini sudah check out, saldo hari sebelumnya bisa berubah.</b>':'.'}</p>${F('Alasan pembatalan (wajib)','xr')}${E}${A(B('Kembali','closeP()'),B('Batalkan check in',`doCancelStay(${id})`,'x'))}`)}
+async function doCancelStay(id){if(!V('xr').trim())return fe('Isi alasan pembatalan.');const {error}=await db.rpc('cancel_checkin',{p_stay:id,p_reason:V('xr')});if(error)return fe(error.message);closeP();afterStay()}
+function askVoid(id){openP(`<h2>Batalkan catatan uang</h2>${F('Alasan (wajib)','vr')}${E}${A(B('Kembali','closeP()'),B('Batalkan catatan',`doVoid(${id})`,'x'))}`)}
+async function doVoid(id){if(!V('vr').trim())return fe('Isi alasan.');const {error}=await db.rpc('void_ledger',{p_id:id,p_reason:V('vr')});if(error)return fe(error.message);mfin()}
+function openEditL(id){const x=LG.find(v=>v.id==id);openP(`<h2>Edit catatan uang</h2>${F('Jumlah','la',x.amount,'number')}${F('Keterangan','ld',x.description)}${F('Alasan perubahan (wajib)','lr')}${E}${A(B('Batal','closeP()'),B('Simpan',`doEditL(${id})`,'p'))}`)}
+async function doEditL(id){if(!V('lr').trim())return fe('Isi alasan.');const {error}=await db.rpc('edit_ledger',{p_id:id,p_amount:N('la'),p_desc:V('ld'),p_reason:V('lr')});if(error)return fe(error.message);mfin()}
+/* TAHAP 2H: EDIT RESERVASI */
+function openEditRsv(id){const x=resv.find(v=>v.id==id);
+ openP(`<h2>Edit reservasi - ${esc(x.guest_name)}</h2>${S('Kamar','erm',rooms.map(r=>r.room_no),x.room_no)}${F('Nama','ern',x.guest_name)}${F('Nomor HP (opsional)','erh',x.phone||'')}${F('Harga per malam','erg',x.price,'number')}${S('Tamu dari','ers',SRC,x.source)}<div class="row">${F('Check in','erci',x.check_in,'date')}${F('Check out','erco',x.check_out,'date')}</div>${S('Status bayar','erl',['Belum lunas','Lunas'],x.paid?'Lunas':'Belum lunas')}<p class="mu">Memindahkan reservasi ke kamar lain juga bisa dilakukan di sini.</p>${E}${A(B('Batal',`openRoom('${x.room_no}')`),B('Simpan',`saveEditRsv(${id})`,'p'))}`)}
+async function saveEditRsv(id){const no=V('erm'),a=V('erci'),b=V('erco');if(!V('ern').trim())return fe('Nama wajib diisi.');if(b<=a)return fe('Check out harus setelah check in.');
+ const c=rsOf(no).find(v=>v.id!=id&&ovl(a,b,v.check_in,v.check_out));if(c)return fe('Bentrok dengan reservasi '+c.guest_name+' ('+c.check_in+' s/d '+c.check_out+').');
+ if(await run(db.from('reservations').update({room_no:no,guest_name:V('ern').trim(),phone:V('erh').trim()||null,price:N('erg'),source:V('ers'),check_in:a,check_out:b,paid:V('erl')=='Lunas'}).eq('id',id))){await load();draw();openRoom(no)}}
+/* MULAI */
+$('ov').addEventListener('mousedown',e=>{if(e.target.id=='ov')closeP()});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await enter(session.user.id);else showLogin()})();
+</script>
+</body>
+</html>
