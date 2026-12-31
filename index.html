@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Guest House 268</title>
+<title>Apartement PwKs 268</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f6b63">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GH 268">
+<meta name="apple-mobile-web-app-title" content="PwKs 268">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--bg:#f4f6f5;--card:#fff;--tx:#1b2b2a;--mu:#62736f;--bd:#d6dedb;--pri:#0f6b63;--vk:#e9f4ee;--vb:#b9d9c6;--in:#0f6b63;--dy:#fbe9c4;--db:#e3b94f;--ot:#dcdfe0;--ob:#a9b0b2;--bad:#b3261e}
@@ -40,11 +40,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;
 </style>
 </head>
 <body>
-<div id="login" class="center" style="display:none"><div class="card"><h2 style="margin:0 0 4px">Guest House</h2><p class="mu" style="margin:0">Masuk dengan nama dan PIN</p>
+<div id="login" class="center" style="display:none"><div class="card"><h2 style="margin:0 0 4px">Apartement PwKs 268</h2><p class="mu" style="margin:0">Masuk dengan nama dan PIN</p>
 <label>Nama<input id="lu" list="lnames" autocomplete="username" placeholder="Ketik nama, contoh: Pemilik"></label><datalist id="lnames"></datalist><label>PIN<input id="lp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key=='Enter')doLogin()"></label>
 <div class="err" id="le"></div><div class="acts"><button class="b p" id="lb" onclick="doLogin()">Masuk</button></div></div></div>
 <div id="app" style="display:none">
-<header><h1 id="ttl">Guest House</h1><button class="b" id="brf" onclick="openRf()">Refund menunggu (0)</button><span class="mu" id="who"></span><button class="b" onclick="go('rooms')">Kamar</button><button class="b" id="bset" onclick="go('set')">Pengaturan</button><button class="b" onclick="openView('money')">Uang</button><button class="b" id="brp" onclick="openView('rep')">Laporan</button><button class="b" onclick="load().then(draw)">Muat ulang</button><button class="b" onclick="logout()">Keluar</button></header>
+<header><h1 id="ttl">Apartement PwKs 268</h1><button class="b" id="brf" onclick="openRf()">Refund menunggu (0)</button><span class="mu" id="who"></span><button class="b" onclick="go('rooms')">Kamar</button><button class="b" id="bset" onclick="go('set')">Pengaturan</button><button class="b" onclick="openView('money')">Uang</button><button class="b" id="brp" onclick="openView('rep')">Laporan</button><button class="b" onclick="load().then(draw)">Muat ulang</button><button class="b" onclick="logout()">Keluar</button></header>
 <div id="msg"></div><div id="main"></div></div>
 <div id="ov"><div class="md" id="md"></div></div><div id="prn"></div><style id="pgst"></style>
 <script src="supabase.js"></script>
@@ -83,7 +83,7 @@ async function load(){const [r,s,f,ci,sy,rv,rfd,se,pr]=await Promise.all([db.fro
  rooms=(r.data||[]).sort((a,b)=>a.room_no.localeCompare(b.room_no,'id',{numeric:true}));status=Object.fromEntries((s.data||[]).map(x=>[x.room_no,x]));facs=(f.data||[]).map(x=>x.name)}
 const st=no=>(status[no]||{}).status||'v';
 const go=v=>{view=v;draw()};
-function draw(){$('brf').textContent='Refund menunggu ('+refs.length+')';$('who').textContent=me.name+' ('+(me.role=='PJ'?'Penanggung jawab':'Staf')+')';$('bset').style.display=me.role=='PJ'?'':'none';$('brp').style.display=me.role=='PJ'?'':'none';closeP();if(view=='set'&&me.role=='PJ')drawSet();else if(view=='money')drawMoney();else if(view=='rep'&&me.role=='PJ')drawRep();else drawRooms()}
+function draw(){$('ttl').textContent=biz.name||'Apartement PwKs 268';$('brf').textContent='Refund menunggu ('+refs.length+')';$('who').textContent=me.name+' ('+(me.role=='PJ'?'Penanggung jawab':'Staf')+')';$('bset').style.display=me.role=='PJ'?'':'none';$('brp').style.display=me.role=='PJ'?'':'none';closeP();if(view=='set'&&me.role=='PJ')drawSet();else if(view=='money')drawMoney();else if(view=='rep'&&me.role=='PJ')drawRep();else drawRooms()}
 const openP=h=>{$('md').innerHTML=h;$('ov').classList.add('on');document.body.classList.add('panel')},closeP=()=>{$('ov').classList.remove('on');document.body.classList.remove('panel')};
 const B=(t,f,c='')=>`<button class="b ${c}" onclick="${f}">${t}</button>`,A=(...b)=>`<div class="acts">${b.join('')}</div>`,E='<div class="err" id="err"></div>';
 const F=(l,id,v='',t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${esc(v)}" ${x}></label>`;
@@ -228,7 +228,7 @@ function drawMoney(){f1=f1||today().slice(0,8)+'01';f2=f2||today();if(mtab=='cw'
   ex.filter(inR).forEach((x,n)=>{const m=IN(x.to_place)?+x.amount:0,k=IN(x.from_place)?+x.amount:0;s+=m-k;rows.push(TR([n+1,dt(x),esc(x.description)+' <span class="mu">('+who(x.created_by)+')</span>',m?rp(m):'-',k?rp(k):'-',rp(s),lAct(x)],'345'))});
   h+='<p class="mu">Uang cash usaha yang berjalan (laci + berangkas). Deposit dan mutasi laci ↔ berangkas tidak dihitung. Baris terakhir adalah sisa uang usaha; cocokkan dengan menu Saldo.</p>'+TB([['No'],['Tanggal'],['Keterangan'],['Masuk','r'],['Keluar','r'],['Saldo','r'],['Aksi']],rows)}
  if(mtab=='sh')h+=TB([['No'],['Waktu'],['Dari → Ke'],['Laci sistem','r'],['Laci fisik','r'],['Selisih','r'],['Deposit sistem','r'],['Deposit fisik','r'],['Selisih','r'],['Catatan']],SH.filter(inR).map((x,n)=>TR([n+1,tm(x),who(x.from_user)+' → '+who(x.to_user),rp(x.laci_system),rp(x.laci_physical),rp(x.laci_physical-x.laci_system),rp(x.dep_system),rp(x.dep_physical),rp(x.dep_physical-x.dep_system),esc(x.note||'-')],'345678')));
- if(mtab=='dp'){const I=Object.values(stays).filter(s=>+s.deposit>0);h+=`<h3>Sedang dipegang: ${rp(sum(I.map(s=>+s.deposit-+s.deposit_held)))}</h3>`+TB([['Kamar'],['Tamu'],['Jumlah','r'],['Metode'],['Check in']],I.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),esc(s.deposit_method||'-'),s.check_in],'2')))+'<h3>Riwayat terakhir</h3>'+TB([['Kamar'],['Tamu'],['Dikembalikan','r'],['Ditahan','r']],DH.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),rp(s.deposit_held)],'23')))}
+ if(mtab=='dp'){const I=Object.values(stays).filter(s=>+s.deposit>0);h+=`<h3>Sedang dipegang: ${rp(sum(I.map(s=>+s.deposit-+s.deposit_held)))}</h3>`+TB([['Kamar'],['Tamu'],['Jumlah','r'],['Metode'],['Check in']],I.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),esc(s.deposit_method||'-'),s.check_in],'2')))+'<h3>Riwayat terakhir</h3>'+TB([['Kamar'],['Tamu'],['Dikembalikan','r'],['Ditahan','r']],DH.map(s=>TR([esc(s.room_no),esc(s.guest_name),rp(+s.deposit-+s.deposit_held),rp(s.deposit_held)],'23')))+(isPJ()?'<h3>Catatan uang deposit (koreksi)</h3>'+TB([['Waktu'],['Keterangan'],['Masuk','r'],['Keluar','r'],['Aksi']],LG.filter(x=>!x.voided&&(x.from_place=='dep'||x.to_place=='dep')).slice(-30).reverse().map(x=>TR([tm(x),esc(x.description),x.to_place=='dep'?rp(x.amount):'-',x.from_place=='dep'?rp(x.amount):'-',/^Deposit dikembalikan/.test(x.description)?B('Batalkan',`askVoid(${x.id})`,'x'):''],'23'))):'')}
  $('main').innerHTML=h+'</div>'}
 const setM=t=>{mtab=t;drawMoney()},mfin=async()=>{await loadMoney();closeP();drawMoney()};
 function openMut(){openP(`<h2>Mutasi uang</h2>${S('Arah','ma',Object.keys(MP).filter(k=>isPJ()||!k.includes('Berangkas')))}${F('Jumlah','mj','','number')}${F('Catatan','mc')}${E}${A(B('Batal','closeP()'),B('Simpan','doMutasi()','p'))}`)}
@@ -289,7 +289,7 @@ async function savePin(id){if(!/^\d{4}$/.test(V('np')))return fe('PIN harus 4 an
 async function saveRfd(){const v=Math.min(100,Math.max(0,parseFloat(V('rpv'))||0));const w=Math.min(1440,Math.max(1,parseInt(V('cwm'))||30));if(await run(db.from('settings').upsert([{key:'refund_pct',value:v},{key:'cancel_window_minutes',value:w}]))){await load();note('Pengaturan tersimpan.')}}
 async function saveBiz(){if(await run(db.from('settings').upsert({key:'business',value:{name:V('bn').trim()||'Guest House',address:V('ba').trim()}})))note('Data usaha tersimpan.')}
 /* TAHAP 2F: SALDO AWAL, INVOICE, STRUK */
-let biz={name:'Guest House',address:''},inv=null;
+let biz={name:'Apartement PwKs 268',address:''},inv=null;
 function openSaldo(){openP(`<h2>Saldo awal / koreksi</h2>${S('Tempat','sp',['Laci','Deposit','Berangkas'])}${S('Jenis','sj',['Tambah saldo','Kurangi saldo'])}${F('Jumlah','sa','','number')}${F('Keterangan','sk','Saldo awal')}<p class="mu">Dipakai untuk memasukkan uang yang sudah ada saat mulai memakai aplikasi, atau mengoreksi selisih. Tercatat dengan nama Anda.</p>${E}${A(B('Batal','closeP()'),B('Simpan','doSaldo()','p'))}`)}
 async function doSaldo(){const p={Laci:'laci',Deposit:'dep',Berangkas:'ber'}[V('sp')],a=N('sa'),ad=V('sj')=='Tambah saldo';if(a<=0)return fe('Isi jumlah.');if(!ad&&a>bal(p))return fe('Saldo '+PL[p]+' kurang ('+rp(bal(p))+').');if(!V('sk').trim())return fe('Isi keterangan.');
  if(await run(db.from('ledger').insert({from_place:ad?null:p,to_place:ad?p:null,amount:a,description:V('sk').trim()})))mfin()}
@@ -335,6 +335,8 @@ function openEditRsv(id){const x=resv.find(v=>v.id==id);
 async function saveEditRsv(id){const no=V('erm'),a=V('erci'),b=V('erco');if(!V('ern').trim())return fe('Nama wajib diisi.');if(b<=a)return fe('Check out harus setelah check in.');
  const c=rsOf(no).find(v=>v.id!=id&&ovl(a,b,v.check_in,v.check_out));if(c)return fe('Bentrok dengan reservasi '+c.guest_name+' ('+c.check_in+' s/d '+c.check_out+').');
  if(await run(db.from('reservations').update({room_no:no,guest_name:V('ern').trim(),phone:V('erh').trim()||null,price:N('erg'),source:V('ers'),check_in:a,check_out:b,paid:V('erl')=='Lunas'}).eq('id',id))){await load();draw();openRoom(no)}}
+/* CEGAH KLIK GANDA */
+['saveIn','saveChg','doOut','doMutasi','doMut','doExp','doSaldo','doCancelStay','doEditStay','doCancel','saveRsv','doVoid'].forEach(n=>{const f=window[n];if(!f)return;window[n]=async function(...a){if(window.__busy)return;window.__busy=true;try{return await f.apply(this,a)}finally{window.__busy=false}}});
 /* MULAI */
 $('ov').addEventListener('mousedown',e=>{if(e.target.id=='ov')closeP()});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await enter(session.user.id);else showLogin()})();
